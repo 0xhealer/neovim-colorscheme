@@ -1,0 +1,6 @@
+# Neovim help tags
+doc/tags
+
+# OS files
+.DS_Store
+Thumbs.db

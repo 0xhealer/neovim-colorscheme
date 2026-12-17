@@ -55,6 +55,10 @@ Each theme ships a matching [lualine.nvim](https://github.com/nvim-lualine/luali
 require("lualine").setup({ options = { theme = "aura" } })
 ```
 
+## Contributing
+
+Source for all three themes lives here and is mirrored to the repos above. See [CONTRIBUTING.md](CONTRIBUTING.md) once the monorepo layout lands.
+
 ## License
 
 [MIT](LICENSE)

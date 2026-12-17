@@ -1,0 +1,32 @@
+# Publishes each package to its standalone repo so `0xhealer/<name>.nvim`
+# keeps working with lazy.nvim, vim-plug, etc.
+# Needs a repo secret MIRROR_TOKEN: a PAT with `contents` and `workflows`
+# write access to the three standalone repos.
+name: Mirror packages
+
+on:
+  push:
+    branches: [main]
+    paths: ["packages/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        package: [aura, justblack, wryan]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Split and push
+        env:
+          TOKEN: ${{ secrets.MIRROR_TOKEN }}
+        run: |
+          set -euo pipefail
+          git subtree split --prefix="packages/${{ matrix.package }}.nvim" -b split
+          git push --force "https://x-access-token:${TOKEN}@github.com/0xhealer/${{ matrix.package }}.nvim.git" split:main
