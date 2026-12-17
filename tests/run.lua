@@ -1,6 +1,3 @@
--- Headless checks for every theme. From the repo root:
---   nvim --headless --clean --cmd "set rtp^=." -c "luafile tests/run.lua"
--- Exits 0 when every check passes, 1 otherwise.
 local failures = 0
 local function check(ok, msg)
   if not ok then
@@ -13,7 +10,6 @@ local function is_hex(v)
   return type(v) == "string" and v:match("^#%x%x%x%x%x%x$") ~= nil
 end
 
--- WCAG relative luminance contrast, for a readability report
 local function lum(hex)
   local function ch(i)
     local v = tonumber(hex:sub(i, i + 1), 16) / 255
@@ -29,7 +25,6 @@ local function contrast(a, b)
   return (l1 + 0.05) / (l2 + 0.05)
 end
 
--- Fail on any use of a deprecated Neovim API.
 local deprecated = {}
 vim.deprecate = function(name)
   table.insert(deprecated, name)
@@ -37,11 +32,9 @@ end
 
 local ok_run, run_err = xpcall(function()
   local highlights = require("neovim_colorscheme.highlights")
-
   for _, name in ipairs({ "aura", "justblack", "wryan" }) do
     local plugin = require(name)
     local theme = require(name .. ".theme")
-
     for _, role in ipairs(highlights.required) do
       check(is_hex(theme.roles[role]), name .. ": role '" .. role .. "' missing or not #rrggbb")
     end
@@ -50,7 +43,6 @@ local ok_run, run_err = xpcall(function()
       check(is_hex(col), name .. ": terminal[" .. i .. "] invalid")
     end
 
-    -- every spec uses valid colors and every link points at a defined group
     for _, transparent in ipairs({ false, true }) do
       local hl = highlights.build(theme, { transparent = transparent, italic = {} })
       for group, spec in pairs(hl) do
@@ -64,7 +56,6 @@ local ok_run, run_err = xpcall(function()
       end
     end
 
-    -- load through :colorscheme like a user would
     plugin.setup({})
     local ok, err = pcall(vim.cmd, "colorscheme " .. name)
     check(ok, name .. ": :colorscheme failed: " .. tostring(err))
@@ -75,13 +66,10 @@ local ok_run, run_err = xpcall(function()
     local kw = vim.api.nvim_get_hl(0, { name = "@keyword", link = false })
     check(kw.fg == tonumber(theme.roles.keyword:sub(2), 16), name .. ": @keyword does not resolve to keyword color")
     check(vim.g.terminal_color_15 == theme.terminal[16], name .. ": terminal colors not set")
-
-    -- options
     plugin.setup({ transparent = true, italic = { comments = false } })
     vim.cmd("colorscheme " .. name)
     check(vim.api.nvim_get_hl(0, { name = "Normal" }).bg == nil, name .. ": transparent left a Normal bg")
     check(not vim.api.nvim_get_hl(0, { name = "Comment" }).italic, name .. ": italic.comments=false ignored")
-
     plugin.setup({
       on_highlights = function(hl)
         hl.Comment = { fg = "#123456" }
@@ -89,8 +77,6 @@ local ok_run, run_err = xpcall(function()
     })
     vim.cmd("colorscheme " .. name)
     check(vim.api.nvim_get_hl(0, { name = "Comment" }).fg == 0x123456, name .. ": on_highlights ignored")
-
-    -- italic shorthand and the roles argument
     local seen_roles
     plugin.setup({
       italic = true,
@@ -102,8 +88,6 @@ local ok_run, run_err = xpcall(function()
     check(ok_it, name .. ": italic = true failed: " .. tostring(err_it))
     check(vim.api.nvim_get_hl(0, { name = "Comment" }).italic, name .. ": italic = true did not italicize comments")
     check(seen_roles and seen_roles.bg == theme.roles.bg, name .. ": on_highlights did not receive roles")
-
-    -- lualine theme has every mode with a/b/c sections of valid colors
     local lt = require("lualine.themes." .. name)
     for _, m in ipairs({ "normal", "insert", "visual", "replace", "command", "terminal", "inactive" }) do
       for _, sec in ipairs({ "a", "b", "c" }) do
@@ -113,8 +97,6 @@ local ok_run, run_err = xpcall(function()
     end
 
     check(#deprecated == 0, name .. ": deprecated API used: " .. table.concat(deprecated, ", "))
-
-    -- readability report against the editor background
     local r = theme.roles
     local parts = {}
     for _, role in ipairs({ "fg", "comment", "keyword", "func", "type", "string", "number", "punct", "line_nr" }) do

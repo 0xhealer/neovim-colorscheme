@@ -1,8 +1,5 @@
--- Shared setup/load logic. Each theme module is `require("neovim_colorscheme.engine").new(name)`.
 local defaults = {
-  -- Leave Normal/SignColumn/FoldColumn background unset so the terminal shows through.
   transparent = false,
-  -- Set g:terminal_color_0 .. g:terminal_color_15 for :terminal buffers.
   terminal_colors = true,
   italic = {
     comments = true,
@@ -11,7 +8,6 @@ local defaults = {
     strings = false,
     variables = false,
   },
-  -- function(hl, palette, name, roles): edit the `hl` table in place before it is applied.
   on_highlights = nil,
 }
 
@@ -26,14 +22,12 @@ end
 local function new(name)
   local M = {}
   M.config = vim.deepcopy(defaults)
-
   function M.setup(opts)
     if not supported(name) then
       return
     end
     vim.validate("opts", opts, "table", true)
     opts = vim.deepcopy(opts or {})
-    -- Accept italic = true/false as shorthand for every kind of text.
     if type(opts.italic) == "boolean" then
       local all = opts.italic
       opts.italic = {}
@@ -50,13 +44,11 @@ local function new(name)
       return
     end
 
-    -- Drop cached modules so edits to the palette apply on the next :colorscheme.
     package.loaded[name .. ".theme"] = nil
     package.loaded["neovim_colorscheme.highlights"] = nil
 
     local theme = require(name .. ".theme")
     local hl = require("neovim_colorscheme.highlights").build(theme, M.config)
-
     if type(M.config.on_highlights) == "function" then
       M.config.on_highlights(hl, theme.palette, name, theme.roles)
     end

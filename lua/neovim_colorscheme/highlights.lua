@@ -1,10 +1,8 @@
--- Builds the highlight table from the semantic roles in theme.lua.
 local function rgb(hex)
   assert(type(hex) == "string" and hex:match("^#%x%x%x%x%x%x$"), "expected #rrggbb, got " .. tostring(hex))
   return tonumber(hex:sub(2, 3), 16), tonumber(hex:sub(4, 5), 16), tonumber(hex:sub(6, 7), 16)
 end
 
--- Mix `fg` over `bg`. alpha = 1 gives fg, alpha = 0 gives bg.
 local function blend(fg, bg, alpha)
   local r1, g1, b1 = rgb(fg)
   local r2, g2, b2 = rgb(bg)
@@ -16,9 +14,7 @@ end
 
 local M = {}
 
--- Role names theme.lua must define. tests/run.lua checks this.
 M.required = {
-  -- ui
   "bg",
   "fg",
   "bg_float",
@@ -33,7 +29,6 @@ M.required = {
   "statusline_bg",
   "pmenu_sel",
   "match_paren",
-  -- syntax
   "comment",
   "keyword",
   "conditional",
@@ -70,7 +65,6 @@ M.required = {
   "link",
   "url",
   "list",
-  -- state
   "error",
   "warn",
   "info",
@@ -87,7 +81,6 @@ function M.build(theme, cfg)
   local bg = cfg.transparent and "NONE" or c.bg
   local hl = {}
 
-  -- Editor UI ---------------------------------------------------------------
   hl.Normal = { fg = c.fg, bg = bg }
   hl.NormalNC = { link = "Normal" }
   hl.NormalFloat = { fg = c.fg, bg = c.bg_float }
@@ -148,7 +141,6 @@ function M.build(theme, cfg)
   hl.DiffDelete = { fg = c.delete, bg = blend(c.delete, c.bg, 0.20) }
   hl.DiffText = { bg = blend(c.change, c.bg, 0.30) }
 
-  -- Vim syntax groups (:h group-name) ---------------------------------------
   hl.Comment = { fg = c.comment, italic = it.comments }
   hl.Constant = { fg = c.constant }
   hl.String = { fg = c.string, italic = it.strings }
@@ -185,7 +177,6 @@ function M.build(theme, cfg)
   hl.Error = { fg = c.error }
   hl.Todo = { fg = c.todo, bold = true }
 
-  -- Treesitter captures (Neovim 0.10+ names).
   local ts = {
     ["@comment"] = { link = "Comment" },
     ["@comment.todo"] = { link = "Todo" },
@@ -275,7 +266,6 @@ function M.build(theme, cfg)
     hl[k] = v
   end
 
-  -- Diagnostics and LSP -----------------------------------------------------
   local diag = { Error = c.error, Warn = c.warn, Info = c.info, Hint = c.hint, Ok = c.ok }
   for kind, color in pairs(diag) do
     hl["Diagnostic" .. kind] = { fg = color }
@@ -293,7 +283,6 @@ function M.build(theme, cfg)
   hl.LspCodeLens = { link = "Comment" }
   hl.LspSignatureActiveParameter = { bold = true, underline = true }
 
-  -- Git ---------------------------------------------------------------------
   hl.GitSignsAdd = { fg = c.add, bg = bg }
   hl.GitSignsChange = { fg = c.change, bg = bg }
   hl.GitSignsDelete = { fg = c.delete, bg = bg }
@@ -307,7 +296,6 @@ function M.build(theme, cfg)
   hl.diffFile = { fg = c.title, bold = true }
   hl.diffLine = { fg = c.comment }
 
-  -- Theme-specific groups (legacy Vim syntax files etc.) ---------------------
   for k, v in pairs(theme.extra or {}) do
     hl[k] = v
   end

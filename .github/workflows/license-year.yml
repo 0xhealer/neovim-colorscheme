@@ -1,4 +1,3 @@
-# Keeps the end year in LICENSE current: "Copyright (c) 2022-<this year>".
 name: Update LICENSE year
 
 on:

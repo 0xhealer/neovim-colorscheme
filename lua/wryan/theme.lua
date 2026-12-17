@@ -8,7 +8,7 @@ local p = {
   cursorline = "#18181b",
   accent = "#bbbbbb",
   context = "#606060",
-  muted = "#7e7e7e", -- comments, line numbers (>= 4.5:1 on bg)
+  muted = "#7e7e7e",
   punct_gray = "#808080",
   purple_light = "#9a82d2",
   white = "#f2f2f2",
@@ -32,8 +32,8 @@ local p = {
   error_red = "#703850",
   warning_orange = "#ff8800",
   info_yellow = "#d7ba7d",
-  hint_blue = "#477ab3", -- was #00005d, unreadable on #101010
-  purple_dark = "#5e468c", -- was purple_test
+  hint_blue = "#477ab3",
+  purple_dark = "#5e468c",
 }
 
 local roles = {
@@ -52,7 +52,7 @@ local roles = {
   pmenu_sel = p.blue,
   match_paren = p.orange,
 
-  comment = p.muted, -- original used dark_gray (#25252d), near-invisible on #101010
+  comment = p.muted,
   keyword = p.blue,
   conditional = p.blue,
   include = p.blue,
@@ -89,7 +89,7 @@ local roles = {
   url = p.cyan,
   list = p.red,
 
-  error = p.magenta, -- error_red (#703850) is too dark for diagnostic text
+  error = p.magenta,
   warn = p.warning_orange,
   info = p.info_yellow,
   hint = p.hint_blue,
@@ -100,7 +100,6 @@ local roles = {
 }
 
 local extra = {
-  -- Vim's markdown syntax file (from the original markdown.lua)
   markdownBlockquote = { fg = p.accent },
   markdownBold = { fg = p.yellow, bold = true },
   markdownItalic = { italic = true },
@@ -124,7 +123,6 @@ local extra = {
   markdownListMarker = { fg = p.red },
   markdownOrderedListMarker = { fg = p.red },
   markdownUrl = { fg = p.cyan, underline = true },
-  -- TSStrong was yellow in the original
   ["@text.strong"] = { fg = p.yellow, bold = true },
   ["@markup.strong"] = { fg = p.yellow, bold = true },
   ["@text.note"] = { fg = p.red, bold = true },

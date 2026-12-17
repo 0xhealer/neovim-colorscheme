@@ -5,7 +5,7 @@ local p = {
   white = "#f2f2f2",
   red = "#ff3b3b",
   green = "#7fff00",
-  yellow = "#fc6a0f", -- no yellow in the original palette; orange stands in for ANSI yellow
+  yellow = "#fc6a0f",
   violet = "#bb77ff",
   orange = "#fc6a0f",
   blue = "#0077ff",
@@ -85,7 +85,6 @@ local roles = {
   delete = p.red,
 }
 
--- Groups from the Vim regex syntax files that the original theme styled.
 local extra = {
   shDoubleQuote = { fg = p.green },
   shCommandSubBQ = { fg = p.green },
@@ -134,7 +133,6 @@ local extra = {
   markdownLinkText = { fg = p.violet },
 }
 
--- ANSI order: black red green yellow blue magenta cyan white, then bright.
 local terminal = {
   p.black,
   p.red,

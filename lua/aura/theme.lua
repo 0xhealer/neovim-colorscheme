@@ -85,7 +85,6 @@ local roles = {
   delete = p.red,
 }
 
--- Groups from the Vim regex syntax files that the original theme styled.
 local extra = {
   shDoubleQuote = { fg = p.green },
   shCommandSubBQ = { fg = p.green },
@@ -134,7 +133,6 @@ local extra = {
   markdownLinkText = { fg = p.violet },
 }
 
--- ANSI order: black red green yellow blue magenta cyan white, then bright.
 local terminal = {
   p.black,
   p.red,

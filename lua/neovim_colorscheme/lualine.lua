@@ -1,4 +1,3 @@
--- Builds a lualine theme from a colorscheme's roles.
 return function(name)
   local r = require(name .. ".theme").roles
 
