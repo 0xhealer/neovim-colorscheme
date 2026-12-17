@@ -6,7 +6,7 @@ Three dark Neovim colorschemes, written in Lua. Pick one and install it from its
 | --- | --- | --- |
 | **aura** | [`0xhealer/aura.nvim`](https://github.com/0xhealer/aura.nvim) | Purple and mint on near-black, after [Aura](https://github.com/daltonmenezes/aura-theme) |
 | **justblack** | [`0xhealer/justblack.nvim`](https://github.com/0xhealer/justblack.nvim) | High-contrast black, after [Just Black](https://marketplace.visualstudio.com/items?itemName=nur.just-black) |
-| **wryan** | [`0xhealer/wryan.nvim`](https://github.com/0xhealer/wryan.nvim) | Muted blues and teals |
+| **wryan** | [`0xhealer/wryan.nvim`](https://github.com/0xhealer/wryan.nvim) | Muted blues and teals, after the Wryan theme |
 
 All three need **Neovim 0.11+** (tested on 0.13) and `termguicolors`.
 
@@ -55,6 +55,14 @@ Each theme ships a matching [lualine.nvim](https://github.com/nvim-lualine/luali
 ```lua
 require("lualine").setup({ options = { theme = "aura" } })
 ```
+
+## Credits
+
+The palettes and designs belong to their original authors. These are ports to Neovim.
+
+- **aura**: [Aura Theme](https://github.com/daltonmenezes/aura-theme) by [Dalton Menezes](https://github.com/daltonmenezes).
+- **justblack**: [Just Black](https://marketplace.visualstudio.com/items?itemName=nur.just-black) by Nur.
+- **wryan**: the Wryan theme. <!-- TODO: add original author -->
 
 ## Contributing
 
