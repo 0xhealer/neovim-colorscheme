@@ -1,26 +1,26 @@
 # neovim-colorscheme
 
-Three dark Neovim colorschemes, written in Lua. Pick one and install it from its own repo.
+Three dark Neovim colorschemes in one plugin, written in Lua.
 
-| Theme | Repo | Style |
-| --- | --- | --- |
-| **aura** | [`0xhealer/aura.nvim`](https://github.com/0xhealer/aura.nvim) | Purple and mint on near-black, after [Aura](https://github.com/daltonmenezes/aura-theme) |
-| **justblack** | [`0xhealer/justblack.nvim`](https://github.com/0xhealer/justblack.nvim) | High-contrast black, after [Just Black](https://marketplace.visualstudio.com/items?itemName=nur.just-black) |
-| **wryan** | [`0xhealer/wryan.nvim`](https://github.com/0xhealer/wryan.nvim) | Muted blues and teals |
+| Theme | Style |
+| --- | --- |
+| `aura` | Purple and mint on near-black |
+| `justblack` | High-contrast black |
+| `wryan` | Muted blues and teals |
 
-All three need **Neovim 0.11+** (tested on 0.13) and `termguicolors`.
+Requires **Neovim 0.11+** (tested on 0.13) and `termguicolors`.
 
 ## Install
 
-lazy.nvim (replace `aura` with `justblack` or `wryan`):
+lazy.nvim:
 
 ```lua
 {
-  "0xhealer/aura.nvim",
+  "0xhealer/neovim-colorscheme",
   lazy = false,
   priority = 1000,
   config = function()
-    vim.cmd.colorscheme("aura")
+    vim.cmd.colorscheme("aura") -- or "justblack", "wryan"
   end,
 }
 ```
@@ -28,32 +28,43 @@ lazy.nvim (replace `aura` with `justblack` or `wryan`):
 vim-plug:
 
 ```vim
-Plug '0xhealer/aura.nvim'
+Plug '0xhealer/neovim-colorscheme'
 colorscheme aura
 ```
 
 ## Configure
 
-Optional. Call `setup` before `:colorscheme`. Every theme takes the same options (shown with defaults):
+Optional. Call `setup` for the theme you use, before `:colorscheme`. Every theme takes the same options (defaults shown):
 
 ```lua
-require("aura").setup({
+require("aura").setup({ -- or "justblack", "wryan"
   transparent = false,     -- leave the background unset so the terminal shows through
   terminal_colors = true,  -- set terminal_color_0..15 for :terminal
-  italic = { comments = true, keywords = false, functions = false, strings = false, variables = false },
-  on_highlights = function(hl, palette, name)
-    -- edit `hl` in place, e.g. hl.Comment = { fg = palette.comment, italic = false }
+  italic = { comments = true, keywords = false, functions = false, strings = false, variables = false }, -- or true/false for all
+  on_highlights = function(hl, palette, name, roles)
+    -- edit `hl` in place. `roles` has the same names in every theme:
+    -- hl.Comment = { fg = roles.comment, italic = false }
   end,
 })
 ```
 
 ## lualine
 
-Each theme ships a matching [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim) theme:
-
 ```lua
-require("lualine").setup({ options = { theme = "aura" } })
+require("lualine").setup({ options = { theme = "aura" } }) -- or "justblack", "wryan"
 ```
+
+## Credits
+
+The palettes and designs belong to their original authors. These are ports to Neovim.
+
+- **aura**: [Aura Theme](https://github.com/daltonmenezes/aura-theme) by [Dalton Menezes](https://github.com/daltonmenezes).
+- **justblack**: [Just Black](https://marketplace.visualstudio.com/items?itemName=nur.just-black) by Nur.
+- **wryan**: the Wryan theme by [baskerville](https://github.com/baskerville).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

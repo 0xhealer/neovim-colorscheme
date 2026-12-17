@@ -1,0 +1,31 @@
+name: Update LICENSE year
+
+on:
+  schedule:
+    - cron: "0 0 1 1 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set end year
+        run: |
+          set -euo pipefail
+          year="$(date -u +%Y)"
+          start="$(grep -oE 'Copyright \(c\) [0-9]{4}' LICENSE | grep -oE '[0-9]{4}' | head -n1 || true)"
+          [ -n "$start" ] || { echo "No copyright year in LICENSE" >&2; exit 1; }
+          if [ "$start" -ge "$year" ]; then range="$start"; else range="$start-$year"; fi
+          sed -E -i "s/Copyright \(c\) [0-9]{4}(-[0-9]{4})?/Copyright (c) $range/" LICENSE
+      - name: Commit if changed
+        run: |
+          set -euo pipefail
+          git diff --quiet && { echo "already current"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update LICENSE year to $(date -u +%Y)"
+          git push
