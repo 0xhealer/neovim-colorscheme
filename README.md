@@ -25,11 +25,11 @@ lazy.nvim:
 }
 ```
 
-vim-plug:
+Built-in `vim.pack`:
 
-```vim
-Plug '0xhealer/neovim-colorscheme'
-colorscheme aura
+```lua
+vim.pack.add({ "https://github.com/0xhealer/neovim-colorscheme" })
+vim.cmd.colorscheme("aura") -- or "justblack", "wryan"
 ```
 
 ## Configure
