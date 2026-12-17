@@ -3,17 +3,23 @@
 ## Layout
 
 ```
-packages/<name>.nvim/    a complete, installable plugin (mirrored to 0xhealer/<name>.nvim)
-  lua/<name>/theme.lua     palette and role mapping: the only hand-written Lua per theme
-core/template/           canonical engine, lualine theme, tests, CI and config files
-scripts/sync.sh          regenerates every package from the template (--check in CI)
-scripts/test.sh          runs each package's headless tests
+colors/<name>.lua                  :colorscheme entry point
+lua/<name>/init.lua                one line: builds the theme's setup/load
+lua/<name>/theme.lua               palette and role mapping (the only per-theme code)
+lua/lualine/themes/<name>.lua      lualine theme, built from the roles
+lua/neovim_colorscheme/            shared engine, highlight groups and lualine builder
+tests/run.lua                      headless checks for every theme
 ```
 
-## Workflow
+## Add a theme
 
-- Change a palette or a theme's README in `packages/<name>.nvim/`.
-- Change shared behaviour in `core/template/`, then run `scripts/sync.sh`. Don't edit generated files inside a package; CI fails when they drift.
-- Run `scripts/test.sh` (needs `nvim`) and `stylua --check .` before opening a PR.
-- After CI passes on `main`, `.github/workflows/mirror.yml` mirrors each package to its standalone repo. It needs a `MIRROR_TOKEN` secret (a PAT with contents and workflows write access to the three repos). Pushes are fast-forward only. The first run replaces the old standalone history, so trigger it once by hand with `force = true`. Never commit to the standalone repos directly.
-- `LICENSE` end years are updated every Jan 1 by `.github/workflows/license-year.yml`.
+Copy `colors/`, `lua/<name>/` and `lua/lualine/themes/` files from an existing theme, rename, write the palette and roles in `theme.lua`, and add the name to the list in `tests/run.lua`.
+
+## Check your change
+
+```sh
+nvim --headless --clean --cmd "set rtp^=." -c "luafile tests/run.lua"
+stylua --check .
+```
+
+The tests fail on invalid colors, missing roles, dangling highlight links and any deprecated Neovim API.

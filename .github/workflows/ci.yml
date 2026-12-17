@@ -9,13 +9,6 @@ permissions:
   contents: read
 
 jobs:
-  sync:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Packages match core/template
-        run: scripts/sync.sh --check
-
   format:
     runs-on: ubuntu-latest
     steps:
@@ -31,7 +24,6 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [aura, justblack, wryan]
         nvim: [v0.11.0, stable, nightly]
     steps:
       - uses: actions/checkout@v4
@@ -40,5 +32,4 @@ jobs:
           neovim: true
           version: ${{ matrix.nvim }}
       - name: Run tests
-        working-directory: packages/${{ matrix.package }}.nvim
         run: nvim --headless --clean --cmd "set rtp^=." -c "luafile tests/run.lua"

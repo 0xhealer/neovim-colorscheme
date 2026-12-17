@@ -1,4 +1,4 @@
-# Keeps the end year in every LICENSE current: "Copyright (c) 2022-<this year>".
+# Keeps the end year in LICENSE current: "Copyright (c) 2022-<this year>".
 name: Update LICENSE year
 
 on:
@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 jobs:
   update:
@@ -19,12 +18,10 @@ jobs:
         run: |
           set -euo pipefail
           year="$(date -u +%Y)"
-          for f in LICENSE packages/*/LICENSE; do
-            start="$(grep -oE 'Copyright \(c\) [0-9]{4}' "$f" | grep -oE '[0-9]{4}' | head -n1 || true)"
-            [ -n "$start" ] || { echo "No copyright year in $f" >&2; exit 1; }
-            if [ "$start" -ge "$year" ]; then range="$start"; else range="$start-$year"; fi
-            sed -E -i "s/Copyright \(c\) [0-9]{4}(-[0-9]{4})?/Copyright (c) $range/" "$f"
-          done
+          start="$(grep -oE 'Copyright \(c\) [0-9]{4}' LICENSE | grep -oE '[0-9]{4}' | head -n1 || true)"
+          [ -n "$start" ] || { echo "No copyright year in LICENSE" >&2; exit 1; }
+          if [ "$start" -ge "$year" ]; then range="$start"; else range="$start-$year"; fi
+          sed -E -i "s/Copyright \(c\) [0-9]{4}(-[0-9]{4})?/Copyright (c) $range/" LICENSE
       - name: Commit if changed
         run: |
           set -euo pipefail
@@ -33,7 +30,3 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "Update LICENSE year to $(date -u +%Y)"
           git push
-          # Pushes made with GITHUB_TOKEN do not trigger workflows, so start the mirror directly.
-          gh workflow run mirror.yml
-        env:
-          GH_TOKEN: ${{ github.token }}
