@@ -13,20 +13,40 @@ local defaults = {
     strings = false,
     variables = false,
   },
-  -- function(hl, palette, name): edit the `hl` table in place before it is applied.
+  -- function(hl, palette, name, roles): edit the `hl` table in place before it is applied.
   on_highlights = nil,
 }
 
 M.config = vim.deepcopy(defaults)
 
+local function supported()
+  if vim.fn.has("nvim-0.11") == 1 then
+    return true
+  end
+  vim.notify("wryan: Neovim 0.11 or newer is required", vim.log.levels.ERROR)
+  return false
+end
+
 function M.setup(opts)
+  if not supported() then
+    return
+  end
   vim.validate("opts", opts, "table", true)
-  M.config = vim.tbl_deep_extend("force", vim.deepcopy(defaults), opts or {})
+  opts = vim.deepcopy(opts or {})
+  -- Accept italic = true/false as shorthand for every kind of text.
+  if type(opts.italic) == "boolean" then
+    local all = opts.italic
+    opts.italic = {}
+    for k in pairs(defaults.italic) do
+      opts.italic[k] = all
+    end
+  end
+  vim.validate("opts.italic", opts.italic, "table", true)
+  M.config = vim.tbl_deep_extend("force", vim.deepcopy(defaults), opts)
 end
 
 function M.load()
-  if vim.fn.has("nvim-0.11") ~= 1 then
-    vim.notify("wryan: Neovim 0.11 or newer is required", vim.log.levels.ERROR)
+  if not supported() then
     return
   end
 
@@ -38,7 +58,7 @@ function M.load()
   local hl = require("wryan.highlights").build(theme, M.config)
 
   if type(M.config.on_highlights) == "function" then
-    M.config.on_highlights(hl, theme.palette, "wryan")
+    M.config.on_highlights(hl, theme.palette, "wryan", theme.roles)
   end
 
   vim.cmd("highlight clear")

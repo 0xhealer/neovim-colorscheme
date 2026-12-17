@@ -37,8 +37,8 @@ Optional. Call `setup` before `:colorscheme`. These are the defaults:
 require("wryan").setup({
   transparent = false,     -- no background, let the terminal show through
   terminal_colors = true,  -- colors for :terminal
-  italic = { comments = true, keywords = false, functions = false, strings = false, variables = false },
-  on_highlights = function(hl, palette) end, -- override any highlight group
+  italic = { comments = true, keywords = false, functions = false, strings = false, variables = false }, -- or true/false for all
+  on_highlights = function(hl, palette, name, roles) end, -- override any highlight group; `roles` is the same in every theme
 })
 ```
 

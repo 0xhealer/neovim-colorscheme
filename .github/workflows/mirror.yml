@@ -1,32 +1,51 @@
 # Publishes each package to its standalone repo so `0xhealer/<name>.nvim`
 # keeps working with lazy.nvim, vim-plug, etc.
+#
+# Runs only after CI succeeds on main. Pushes are fast-forward only. The first
+# run replaces the standalone repos' unrelated history, so do that once by hand:
+# Actions > Mirror packages > Run workflow > force = true.
+#
 # Needs a repo secret MIRROR_TOKEN: a PAT with `contents` and `workflows`
 # write access to the three standalone repos.
 name: Mirror packages
 
 on:
-  push:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main]
-    paths: ["packages/**"]
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Force-push, overwriting the standalone repos' history"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
   mirror:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     strategy:
       matrix:
         package: [aura, justblack, wryan]
+    concurrency:
+      group: mirror-${{ matrix.package }}
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - name: Split and push
         env:
           TOKEN: ${{ secrets.MIRROR_TOKEN }}
+          FORCE: ${{ inputs.force }}
         run: |
           set -euo pipefail
           git subtree split --prefix="packages/${{ matrix.package }}.nvim" -b split
-          git push --force "https://x-access-token:${TOKEN}@github.com/0xhealer/${{ matrix.package }}.nvim.git" split:main
+          flag=""
+          [ "$FORCE" = "true" ] && flag="--force"
+          git push $flag "https://x-access-token:${TOKEN}@github.com/0xhealer/${{ matrix.package }}.nvim.git" split:main

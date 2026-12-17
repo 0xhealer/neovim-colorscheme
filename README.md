@@ -40,9 +40,10 @@ Optional. Call `setup` before `:colorscheme`. Every theme takes the same options
 require("aura").setup({
   transparent = false,     -- leave the background unset so the terminal shows through
   terminal_colors = true,  -- set terminal_color_0..15 for :terminal
-  italic = { comments = true, keywords = false, functions = false, strings = false, variables = false },
-  on_highlights = function(hl, palette, name)
-    -- edit `hl` in place, e.g. hl.Comment = { fg = palette.comment, italic = false }
+  italic = { comments = true, keywords = false, functions = false, strings = false, variables = false }, -- or true/false for all
+  on_highlights = function(hl, palette, name, roles)
+    -- edit `hl` in place. `roles` has the same names in every theme:
+    -- hl.Comment = { fg = roles.comment, italic = false }
   end,
 })
 ```

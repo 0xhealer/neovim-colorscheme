@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   update:
@@ -32,3 +33,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "Update LICENSE year to $(date -u +%Y)"
           git push
+          # Pushes made with GITHUB_TOKEN do not trigger workflows, so start the mirror directly.
+          gh workflow run mirror.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
