@@ -25,7 +25,7 @@ lazy.nvim:
 }
 ```
 
-Built-in `vim.pack`:
+Built-in `vim.pack` (requires Neovim 0.12+):
 
 ```lua
 vim.pack.add({ "https://github.com/0xhealer/neovim-colorscheme" })
