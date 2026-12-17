@@ -1,4 +1,5 @@
--- Wryan. Original Lua version: Santhosh Pai (0xhealer), MIT.
+-- Wryan, after the theme by baskerville (github.com/baskerville).
+-- Original Vim version: Santhosh Pai (0xhealer), MIT.
 local p = {
   fg = "#899ca1",
   bg = "#101010",

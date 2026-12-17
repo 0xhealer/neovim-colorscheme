@@ -60,7 +60,7 @@ The palettes and designs belong to their original authors. These are ports to Ne
 
 - **aura**: [Aura Theme](https://github.com/daltonmenezes/aura-theme) by [Dalton Menezes](https://github.com/daltonmenezes).
 - **justblack**: [Just Black](https://marketplace.visualstudio.com/items?itemName=nur.just-black) by Nur.
-- **wryan**: the Wryan theme. <!-- TODO: add original author -->
+- **wryan**: the Wryan theme by [baskerville](https://github.com/baskerville).
 
 ## Contributing
 
